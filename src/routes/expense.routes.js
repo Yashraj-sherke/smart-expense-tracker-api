@@ -157,6 +157,36 @@ router.get('/expenses', asyncHandler(controller.getExpenses));
 
 /**
  * @swagger
+ * /expenses/search:
+ *   get:
+ *     summary: Search expenses by title
+ *     tags: [Expenses]
+ *     parameters:
+ *       - in: query
+ *         name: q
+ *         schema:
+ *           type: string
+ *         description: Keyword to search in expense title (case-insensitive)
+ *         example: lunch
+ *     responses:
+ *       200:
+ *         description: List of matching expenses
+ *         content:
+ *           application/json:
+ *             schema:
+ *               allOf:
+ *                 - $ref: '#/components/schemas/SuccessResponse'
+ *                 - type: object
+ *                   properties:
+ *                     data:
+ *                       type: array
+ *                       items:
+ *                         $ref: '#/components/schemas/Expense'
+ */
+router.get('/expenses/search', asyncHandler(controller.searchExpenses));
+
+/**
+ * @swagger
  * /expenses/summary:
  *   get:
  *     summary: Get overall expense summary

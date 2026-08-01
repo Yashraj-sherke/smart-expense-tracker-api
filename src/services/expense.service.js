@@ -57,6 +57,26 @@ class ExpenseService {
   }
 
   /**
+   * Search expenses by title keyword.
+   *
+   * @param {string} query - Keyword to search in title (case-insensitive).
+   * @returns {Promise<Array<object>>}
+   */
+  async searchExpenses(query) {
+    const expenses = await this.repository.findAll();
+
+    if (!query) {
+      return expenses;
+    }
+
+    const lowerQuery = query.toLowerCase();
+    return expenses.filter(
+      (expense) => expense.title.toLowerCase().includes(lowerQuery)
+    );
+  }
+
+
+  /**
    * Calculate overall expense summary.
    *
    * @returns {Promise<object>} { total, count, average }

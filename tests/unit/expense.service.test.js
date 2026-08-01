@@ -116,6 +116,39 @@ describe('ExpenseService.getExpenses', () => {
 });
 
 // ==========================================
+// searchExpenses
+// ==========================================
+describe('ExpenseService.searchExpenses', () => {
+  const sampleExpenses = [
+    { id: '1', title: 'Lunch at Cafe', amount: 15, category: 'Food', date: '2026-07-31' },
+    { id: '2', title: 'Uber to work', amount: 22, category: 'Transport', date: '2026-07-30' },
+    { id: '3', title: 'Coffee and cake', amount: 5, category: 'Food', date: '2026-07-29' },
+  ];
+
+  it('should return all expenses when query is empty', async () => {
+    mockRepo.findAll.mockResolvedValue(sampleExpenses);
+
+    const result = await service.searchExpenses('');
+    expect(result).toHaveLength(3);
+  });
+
+  it('should filter by title case-insensitively', async () => {
+    mockRepo.findAll.mockResolvedValue(sampleExpenses);
+
+    const result = await service.searchExpenses('lunch');
+    expect(result).toHaveLength(1);
+    expect(result[0].title).toBe('Lunch at Cafe');
+  });
+
+  it('should return empty array for non-matching query', async () => {
+    mockRepo.findAll.mockResolvedValue(sampleExpenses);
+
+    const result = await service.searchExpenses('flight');
+    expect(result).toEqual([]);
+  });
+});
+
+// ==========================================
 // getSummary
 // ==========================================
 describe('ExpenseService.getSummary', () => {

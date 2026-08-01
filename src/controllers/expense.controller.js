@@ -38,6 +38,15 @@ class ExpenseController {
   };
 
   /**
+   * GET /expenses/search?q=keyword
+   */
+  searchExpenses = async (req, res) => {
+    const { q } = req.query;
+    const expenses = await this.service.searchExpenses(q);
+    return successResponse(res, 200, `Expenses matching query: '${q}'`, expenses);
+  };
+
+  /**
    * GET /expenses/summary
    */
   getSummary = async (_req, res) => {
